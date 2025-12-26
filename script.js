@@ -1,30 +1,63 @@
-// Select all buttons and pages
-function showPage(pageId) {
-    // Hide all pages
+document.addEventListener("DOMContentLoaded", () => {
     const pages = document.querySelectorAll(".page");
-    pages.forEach(page => page.classList.remove("active"));
-
-    // Show selected page
-    const activePage = document.getElementById(pageId);
-    if (activePage) {
-        activePage.classList.add("active");
-        window.scrollTo(0, 0); // Scroll to top for cleaner navigation
-    }
-
-    // Update active button style
     const buttons = document.querySelectorAll("nav button");
-    buttons.forEach(btn => btn.classList.remove("active-link"));
 
-    const targetButton = Array.from(buttons).find(btn => 
-        btn.getAttribute("onclick").includes(pageId)
-    );
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            const pageId = button.getAttribute("data-page");
 
-    if (targetButton) {
-        targetButton.classList.add("active-link");
+            // Hide all pages
+            pages.forEach(page => page.classList.remove("active"));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add("active");
+
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove("active-link"));
+            button.classList.add("active-link");
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    });
+
+    // CONTACT FORM
+    const form = document.getElementById("contactForm");
+    const response = document.getElementById("formResponse");
+
+    if (form) {
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: name.value,
+                email: email.value,
+                message: message.value
+            };
+
+            try {
+                const res = await fetch("http://localhost:5000/api/contact", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await res.json();
+                response.textContent = result.message || "Message sent!";
+                form.reset();
+            } catch {
+                response.textContent = "Failed to send message ❌";
+            }
+        });
     }
+    function showSponsorForm() {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("sponsor-form").classList.add("active");
+
+    function logout() {
+    localStorage.removeItem("user");
+    location.reload();
 }
 
-// Default page load
-document.addEventListener("DOMContentLoaded", () => {
-    showPage("home");
+}
+
 });

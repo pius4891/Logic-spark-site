@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Logic Spark</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Logic Spark Entertainment</h1>
+</header>
+
+<main class="auth-container">
+
+    <!-- LOGIN -->
+    <section class="auth-card">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p id="loginMsg"></p>
+    </section>
+
+    <!-- REGISTER -->
+    <section class="auth-card">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <select id="regRole">
+                <option value="student">Student</option>
+                <option value="sponsor">Sponsor</option>
+            </select>
+            <button type="submit">Register</button>
+        </form>
+        <p id="registerMsg"></p>
+    </section>
+
+</main>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
