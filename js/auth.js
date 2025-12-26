@@ -1,50 +1,33 @@
-// LOGIN
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
 
-    const email = loginEmail.value;
-    const password = loginPassword.value;
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('loginMsg');
 
-    try {
-        const res = await fetch("http://localhost:5000/api/auth/login", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email, password })
-        });
+  msg.textContent = 'Logging in...';
+  msg.style.color = '#555';
 
-        const data = await res.json();
-        loginMsg.textContent = data.message;
+  try {
+    const res = await fetch('http://localhost:5000/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password })
+    });
 
-        if (res.ok) {
-            localStorage.setItem("user", JSON.stringify(data.user));
-            window.location.href = "index.html";
-        }
-    } catch {
-        loginMsg.textContent = "Login failed ❌";
+    const data = await res.json();
+
+    msg.textContent = data.message;
+    msg.style.color = res.ok ? 'green' : 'red';
+
+    if (res.ok) {
+      localStorage.setItem('token', data.token);
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
     }
-});
-
-// REGISTER
-document.getElementById("registerForm").addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const user = {
-        name: regName.value,
-        email: regEmail.value,
-        password: regPassword.value,
-        role: regRole.value
-    };
-
-    try {
-        const res = await fetch("http://localhost:5000/api/auth/register", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(user)
-        });
-
-        const data = await res.json();
-        registerMsg.textContent = data.message;
-    } catch {
-        registerMsg.textContent = "Registration failed ❌";
-    }
+  } catch (err) {
+    msg.textContent = 'Server error. Try again later.';
+    msg.style.color = 'red';
+  }
 });
